@@ -6,6 +6,7 @@ import shot1 from "@/lib/landing/shots/1.webp";
 import shot2 from "@/lib/landing/shots/2.webp";
 import shot3 from "@/lib/landing/shots/3.webp";
 import shot4 from "@/lib/landing/shots/4.webp";
+import poster from "@/lib/landing/shots/video.webp";
 import { LoginBox } from "./login-box";
 import { post } from "./post";
 import { Brand } from "./shell";
@@ -74,13 +75,14 @@ export function Landing() {
             <p className="mt-3 text-sm text-soft">{t.noSignIn}</p>
             {problem}
           </div>
-          <Feed t={t} />
+          <Film t={t} />
         </section>
 
         <section className="border-y border-line bg-wash py-16 lg:py-20">
           <div className={WIDE}>
             <Head title={t.offTitle} about={t.offAbout} />
-            <div className="card mt-8 overflow-hidden">
+            <div className="mt-8 grid gap-6 lg:grid-cols-[1.55fr_1fr] lg:items-start">
+            <div className="card overflow-hidden">
               <div aria-hidden className="hidden grid-cols-[1fr_1.35fr] gap-8 border-b border-line px-6 py-3 text-sm sm:grid"><span className="text-soft">{t.youWould}</span><span className="font-semibold text-action">{t.weDo}</span></div>
               <ul className="divide-y divide-line">
                 {([[t.off1, t.on1], [t.off2, t.on2], [t.off3, t.on3], [t.off4, t.on4], [t.off5, t.on5]] as const).map(([off, on]) => (
@@ -90,6 +92,8 @@ export function Landing() {
                 ))}
               </ul>
             </div>
+            <Feed t={t} />
+            </div>
           </div>
         </section>
 
@@ -97,7 +101,7 @@ export function Landing() {
           <Head title={t.howTitle} about={t.howAbout} />
           <div className="mt-10 grid gap-x-14 gap-y-10 lg:grid-cols-[1.1fr_1fr]">
             <ol className="divide-y divide-line border-y border-line lg:grid">
-              {([[t.step1, t.step1Note, "Saaras v4"], [t.step2, t.step2Note, "Document AI"], [t.step3, t.step3Note, "Voice Agents"], [t.step4, t.step4Note, "Prism"], [t.step5, t.step5Note, "Sarvam 105B, Bulbul v3"]] as const).map(([name, note, by]) => (
+              {([[t.step1, t.step1Note, "Saaras v4"], [t.step2, t.step2Note, "Document AI"], [t.step3, t.step3Note, "Voice Agents"], [t.step4, t.step4Note, "Prism"], [t.step5, t.step5Note, "Sarvam 105B, Bulbul v4 Flash"]] as const).map(([name, note, by]) => (
                 <li key={by} className="py-4"><div className="flex flex-wrap items-baseline justify-between gap-x-4"><h3 className="text-xl font-semibold">{name}</h3><span lang="en" className="text-sm font-semibold text-action">{by}</span></div><p className="mt-1 text-soft">{note}</p></li>
               ))}
             </ol>
@@ -218,6 +222,21 @@ export function Landing() {
   );
 }
 
+const VIDEO = "_VGwQvkKyKI";
+/** The product video. Our own picture is shown first, and nothing is asked of YouTube until it is played. */
+function Film({ t }: { t: Text }) {
+  const [on, setOn] = useState(false);
+  return (
+    <div className="card lift relative aspect-video overflow-hidden">
+      {on ? <iframe className="absolute inset-0 size-full" src={`https://www.youtube-nocookie.com/embed/${VIDEO}?autoplay=1&rel=0`} title={t.watch} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+        : <a href={`https://www.youtube.com/watch?v=${VIDEO}`} onClick={(e) => { if (!e.metaKey && !e.ctrlKey) { e.preventDefault(); setOn(true); } }} className="group absolute inset-0 block">
+          <img src={poster.src} width={poster.width} height={poster.height} alt="" className="size-full object-cover" />
+          <span className="absolute inset-x-0 bottom-0 flex justify-center pb-[6%]"><span className="btn !min-h-11 !px-5 shadow-lift group-hover:bg-action-dark"><Play aria-hidden fill="currentColor" />{t.watch}<span className="tabular-nums opacity-80">3:31</span></span></span>
+        </a>}
+    </div>
+  );
+}
+
 /** One day's work on a sample claim. The family's part is the last line. */
 function Feed({ t }: { t: Text }) {
   const rows = [["2:55", ScanText, t.feedRead, t.feedReadNote], ["3:02", Phone, t.feedHospital, t.feedHospitalNote], ["3:04", Phone, t.feedInsurer, t.feedInsurerNote], ["3:19", Check, t.feedAgain, t.feedAgainNote], ["3:30", MessageCircle, t.feedPush, t.feedPushNote]] as const;
@@ -258,7 +277,7 @@ function Voice({ t, lang }: { t: Text; lang: Lang }) {
   return (
     <div className="card mt-5 p-5">
       <p className="text-xl leading-relaxed">“{t.voiceLine}”</p>
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2"><button type="button" onClick={toggle} className="btn">{on ? <Square aria-hidden fill="currentColor" /> : <Play aria-hidden fill="currentColor" />}{on ? t.stop : t.hear}</button><span lang="en" className="text-sm text-soft">Bulbul v3</span></div>
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2"><button type="button" onClick={toggle} className="btn">{on ? <Square aria-hidden fill="currentColor" /> : <Play aria-hidden fill="currentColor" />}{on ? t.stop : t.hear}</button><span lang="en" className="text-sm text-soft">Bulbul v4 Flash</span></div>
     </div>
   );
 }

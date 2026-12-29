@@ -4,6 +4,10 @@
 
 Live: https://claimbuddy.online. Press **Open the sample claims**. No sign-in is needed.
 
+[![Watch the ClaimBuddy product video](docs/video.png)](https://www.youtube.com/watch?v=_VGwQvkKyKI)
+
+**[Watch the product video](https://www.youtube.com/watch?v=_VGwQvkKyKI)** (3 min 31 sec). It uses the sample claims, and the phone call in it is recreated.
+
 ## The problem
 
 In India the patient is well, the bill is ready, and the family still cannot go home, because the insurer has not approved the claim. The hospital says "we sent it". The insurer says "we did not get it". The family spends the day carrying messages between two desks.
