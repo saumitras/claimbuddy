@@ -43,7 +43,7 @@ Everything lands in one case: papers, calls, promises, letters and people. The f
 - No post is written while a paper is missing, before the review letter is sent, or when the insurer looks right.
 - The family reads, changes and posts them. ClaimBuddy opens X or LinkedIn with the text filled in. It does not post by itself yet.
 
-Code picks the time of every call and every question. The voice agent only gets the tone, and is told never to insult or threaten. Calls stay within 8 a day per claim. Repeat calls to a real desk are limited to 8 am to 8 pm; demo calls, which only ring a phone whose owner plays the desk, can go out at any hour (`DEMO_PHONES` in `src/lib/case/hound.ts`).
+Code picks the time of every call and every question. The voice agent only gets the tone, and is told never to insult or threaten. Calls stay within 8 a day per claim. Repeat calls go out only between 8 am and 8 pm, India time.
 
 **It can all be done on WhatsApp, and nothing depends on it.** On WhatsApp a family can send papers and voice notes, say yes to calls, run Hound mode, get the letter and the public posts to copy, and say when the money came. Hearing practice is only in the app. The chat in the app gives the same answers from the same code, takes voice, text and papers, and tells you what came of the calls.
 
@@ -110,14 +110,15 @@ These sets are small and we wrote them ourselves. Real rejection letters will be
 ## What is not done
 
 - It has phoned only two people who agreed to play the desks. It has never called a real hospital or insurer.
-- Sign-in codes go through Twilio in test mode, which sends no SMS. On your own computer the page shows the code instead. A server never shows it, so sign-in there stays closed until `SMS_MODE=live` is set. Until then, `deploy/sign-in-code.sh` makes a single code for whoever runs the server.
+- Sign-in codes go through Twilio in test mode, which sends no SMS. On your own computer the page shows the code instead. A server never shows it, so sign-in there stays closed until you add your live Twilio details and set `SMS_MODE=live`. It then works for every Indian mobile number.
+- Each SMS costs money, so at most 300 codes go out in a day (`SMS_A_DAY`), 6 for one number.
 - WhatsApp runs on Meta's test number, which reaches only phones we have added. The chat in the app has no such limit.
 - The rules are in our words, from the [IRDAI master circular on health insurance of 29 May 2024](https://taxguru.in/corporate-law/master-circular-irdai-insurance-productsregulations-2024health-insurance.html). It is not legal advice.
 - Reasons such as cosmetic treatment, late notice or "not medically necessary" need a person. The app says so instead of guessing.
 
 ## Run it
 
-The app rings only the numbers in `TEST_PHONE_NUMBERS`, and the phone of a person who signed in and said yes.
+A person who signed in gets calls only on the number they signed in with, after they say yes. The team sign-in rings the numbers in `TEST_PHONE_NUMBERS`.
 
 ```bash
 cp .env.example .env                              # then fill it in
@@ -134,6 +135,7 @@ pnpm install && pnpm dev                          # http://localhost:3220
 | `python3 scripts/yes_no_test.py` | Measures how well Prism separates yes, no and no answer |
 | `python3 scripts/whatsapp_test.py` | Plays seven families on WhatsApp against the local app. Reading is real, but no message or call goes out |
 | `python3 scripts/chat_test.py` | One person does everything in the app, without WhatsApp. No SMS or call goes out |
+| `python3 scripts/many_users_test.py <address> <database> 60` | 60 new people at once, on a production build with its own empty database. No SMS or call goes out |
 
 For the walkthroughs, start the app with `WHATSAPP_GRAPH_BASE=http://127.0.0.1:3299`, `SARVAM_APPS_BASE=http://127.0.0.1:3298` and `SARVAM_VOICE_API_KEY=off`. Then nothing reaches a real phone.
 

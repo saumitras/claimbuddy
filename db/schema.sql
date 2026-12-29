@@ -172,3 +172,8 @@ alter table cases add column if not exists card_asked boolean not null default f
 
 -- Hound mode: the insurer's phone we keep ringing. Whether it is on, and why, is in the timeline.
 alter table cases add column if not exists hound_phone text;
+
+-- With many people: finding someone's claims, a claim's calls, and the promises that may have run out.
+create index if not exists members_phone on members (phone);
+create index if not exists calls_case on calls (case_id);
+create index if not exists events_answers on events (case_id) where body->>'type' = 'call.answer';

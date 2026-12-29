@@ -11,15 +11,16 @@ const WHY = {
   all_limit: ["Too many people have signed in today. Try again tomorrow, or open the sample claims.", 429],
 } as const;
 
-/** One place cannot ask for codes for many numbers. Caddy sets this header itself, so it cannot be made up. */
+/** One place cannot ask for codes for many numbers. Caddy sets this header itself, so it cannot be made up. A mobile network puts many people behind one address, so this is not tight. */
+const AN_HOUR = 30;
 const asked = new Map<string, number[]>();
 function tooMany(req: Request) {
-  const from = req.headers.get("x-forwarded-for"), hour = Date.now() - 3_600_000;
+  const ip = req.headers.get("x-forwarded-for"), from = ip?.includes(":") ? ip.split(":").slice(0, 4).join(":") : ip, hour = Date.now() - 3_600_000;
   if (!from || process.env.NODE_ENV === "development") return false;
   if (asked.size > 5_000) asked.clear();
   const times = (asked.get(from) ?? []).filter((t) => t > hour);
   asked.set(from, [...times, Date.now()]);
-  return times.length >= 10;
+  return times.length >= AN_HOUR;
 }
 
 /** Texts a code to this number. */

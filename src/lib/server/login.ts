@@ -3,14 +3,14 @@ import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
 import { e164 } from "@/lib/phone";
 import { db, ensureSchema } from "./db";
 import { env } from "./env";
-import { countToday, personKey } from "./limits";
+import { countToday, personKey, uncount } from "./limits";
 import { sendSms } from "./sms";
 
 /** Signing in: we text a code to the number, and whoever can read it owns the number. */
 export const CODE_MINUTES = 10, WAIT_SECONDS = 30;
 const TRIES = 5;
 /** Each SMS costs money, and each new code is a new chance to guess. */
-const A_DAY = { phone: 6, all: 100 } as const;
+const A_DAY = { phone: 6, all: Number(process.env.SMS_A_DAY) || 300 };
 
 const seal = (phone: string, code: string) => createHmac("sha256", env("APP_SECRET")).update(`code:${phone}:${code}`).digest("hex");
 
@@ -27,9 +27,9 @@ export async function sendCode(phone: string): Promise<Sent> {
   if (!mine) return { sent: false, why: "wait" };
   const drop = () => db()`delete from codes where phone = ${phone}`;
   if (!(await countToday(personKey("sms", phone), A_DAY.phone))) { await drop(); return { sent: false, why: "phone_limit" }; }
-  if (!(await countToday("sms:all", A_DAY.all))) { await drop(); return { sent: false, why: "all_limit" }; }
+  if (!(await countToday("sms:all", A_DAY.all))) { await drop(); await uncount(personKey("sms", phone)); return { sent: false, why: "all_limit" }; }
   try { await sendSms(e164(phone), `${code} is your ClaimBuddy code. It works for ${CODE_MINUTES} minutes. Do not share it with anyone.`); }
-  catch (e) { await drop(); throw e; }
+  catch (e) { await drop(); await uncount(personKey("sms", phone), "sms:all"); throw e; }
   return { sent: true, code };
 }
 

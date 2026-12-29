@@ -3,6 +3,7 @@ import { splitWav } from "@/lib/chat/wav";
 import { clearChat } from "@/lib/server/chat";
 import { db } from "@/lib/server/db";
 import { typeOf } from "@/lib/server/files";
+import { mayRead, READ_ENOUGH } from "@/lib/server/limits";
 import { alone, mayAct, person, respond, StillBusy, type Item } from "@/lib/server/talk";
 import { notAgreed, whoami } from "@/lib/server/who";
 
@@ -42,6 +43,7 @@ export async function POST(req: Request) {
   const [{ n }] = (await db()`select count(*)::int as n from chats where phone = ${who.phone} and mine and at > now() - interval '1 hour'`) as unknown as [{ n: number }];
   if (n >= MAX_PER_HOUR) return bad("That is a lot of messages. Try again in an hour.", 429);
   if (claim && claim !== "new" && !(await mayAct(who.phone, claim))) return bad("You cannot change this claim.", 403);
+  if (!(await mayRead(who.phone, items.filter((x) => "file" in x).length))) return bad(READ_ENOUGH, 429);
   try {
     await alone(who.phone, async () => {
       const p = await person(who.phone);

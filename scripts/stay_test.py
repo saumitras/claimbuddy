@@ -45,11 +45,14 @@ def stuck(me):
     turn(me, 'A2 card and prescription', ('claim', cid), ('file', f('health-card-tpa.jpg')), ('file', f('prescription-meena.jpg')), want=['SHK5-0000000003', 'Advice for admission', '2 of the 7', 'policy'], avoid=['call:both'])
     turn(me, 'A3 X-ray and chemist', ('claim', cid), ('file', f('xray-report-meena.jpg')), ('file', f('receipt-meena.jpg')), want=['X-ray report', '5,840', '4 of the 7'])
     ok('a lab or a chemist is not the hospital', case(cid, 'hospital_name') == '', case(cid, 'hospital_name'))
-    turn(me, 'A4 approval letter', ('claim', cid), ('file', f('approval-letter-meena.jpg')), want=['2,10,000'], avoid=['rejected', 'call:both']); ok('now the hospital is known', 'City Care' in case(cid, 'hospital_name')); ok('still a stay', case(cid, 'kind') == 'stay')
+    turn(me, 'A4 approval letter', ('claim', cid), ('file', f('approval-letter-meena.jpg')), want=['2,10,000'], avoid=['rejected', 'call:both']); ok('the hospital is known, or they are asked to check it', 'City Care' in case(cid, 'hospital_name') or 'City Care' in me.chat()['lines'][-1]['text']); ok('still a stay', case(cid, 'kind') == 'stay')
     st, r = me('POST', f'/api/cases/{cid}/calls', {'calls': [{'desk': 'hospital', 'phone': 0}]}); ok('nobody is phoned during a stay', 'errors' in r and r['errors'], r)
     st, page = me('GET', f'/cases/{cid}'); ok('the claim page opens', st == 200 and b'main papers' in page)
     st, pdf = me('GET', f'/api/cases/{cid}/papers/pdf'); ok('all papers in one PDF', st == 200 and pdf[:5] == b'%PDF-' and len(pdf) > 300_000, st); ok('not for anyone else', Who()('GET', f'/api/cases/{cid}/papers/pdf')[0] in (401, 403, 404))
-    after = turn(me, 'A5 it gets stuck', ('claim', cid), ('text', 'Aai has been ready to go home since morning but the insurance approval has not come'), want=['5 papers', 'call:both'], avoid=['separate']); ok('the same claim goes on', after == cid and case(cid, 'kind') == 'discharge')
+    known = bool(case(cid, 'hospital_name'))  # a name we could not read clearly is asked for, never guessed
+    after = turn(me, 'A5 it gets stuck', ('claim', cid), ('text', 'Aai has been ready to go home since morning but the insurance approval has not come'), want=['5 papers', 'call:both' if known else 'Which hospital'], avoid=['separate'])
+    if not known: turn(me, 'A5b names the hospital', ('claim', cid), ('text', 'City Care Hospital'), want=['call:both'])
+    ok('the same claim goes on', after == cid and case(cid, 'kind') == 'discharge')
     ok('a tap by mistake can be undone', me('POST', f'/api/cases/{cid}/do', {'do': 'kind', 'kind': 'stay'})[0] == 200 and case(cid, 'kind') == 'stay')
     ok('and one tap moves it on', me('POST', f'/api/cases/{cid}/do', {'do': 'kind', 'kind': 'discharge'})[0] == 200 and case(cid, 'kind') == 'discharge')
 

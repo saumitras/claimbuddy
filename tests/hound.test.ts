@@ -31,9 +31,10 @@ describe("when Hound mode calls", () => {
     expect(houndOf("discharge", line([on(ist("12:00")), ...miss("12:00")]), ist("12:05"))).toMatchObject({ next: ist("12:11"), calls: 0, rung: 1 });
     expect(houndOf("discharge", line([on(ist("12:00")), ...miss("12:00"), ...miss("12:11"), ...miss("12:22"), ...miss("12:33")]), ist("12:35")).next).toEqual(ist("13:34"));
   });
-  it("rings a demo phone at any hour, and a real desk only in desk hours", () => {
+  it("calls again only from 8 am to 8 pm, unless demo phones are switched on", () => {
     const l = line([on(ist("20:00")), ...call(ist("23:15"), [got, no])]);
-    expect(houndOf("discharge", l, ist("23:20")).next).toEqual(ist("23:46"));
+    expect(houndOf("discharge", l, ist("23:20"), Infinity, true).next).toEqual(ist("23:46"));
+    expect([mayCallAt(ist("19:59")), mayCallAt(ist("20:00")), mayCallAt(ist("07:59")), mayCallAt(ist("08:00"))]).toEqual([true, false, false, true]);
     expect([mayCallAt(ist("23:50"), true), mayCallAt(ist("23:50"), false), mayCallAt(ist("12:00"), false)]).toEqual([true, false, true]);
   });
   it("never calls a real desk at night, on a used-up day, or on a Sunday about a letter", () => {

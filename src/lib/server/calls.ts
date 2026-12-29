@@ -43,12 +43,11 @@ const SITUATION = {
 };
 
 /**
- * The phones we may ring for someone. Real desks are not called yet, so a person who signed in gets their own phone and plays the desk on it.
- * The two test phones are for the team, and for the people they belong to. Nobody else can make them ring.
+ * The phones we may ring for someone. Real desks are not called yet, so a person who signed in gets their own phone, and only that, and plays the desk on it.
+ * The test phones are for the team, who have no phone of their own here.
  */
 export function phonesFor(phone: string | null): { to: string; own: boolean }[] {
-  const test = allowedNumbers(), own = phone && e164(phone);
-  return !own || test.includes(own) ? test.map((to) => ({ to, own: to === own })) : [{ to: own, own: true }];
+  return phone ? [{ to: e164(phone), own: true }] : allowedNumbers().map((to) => ({ to, own: false }));
 }
 /** Checked again for every call, whoever asked for it: a test phone, or the phone of someone who can approve on this claim. */
 const mayRing = async (caseId: string, to: string) =>

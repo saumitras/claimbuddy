@@ -12,10 +12,10 @@ const MIN = 60_000, DAY = 24 * 60 * MIN, IST = 5.5 * 60 * MIN;
 /** When a real hospital or insurer desk may be phoned. India time. */
 export const OPENS = 8, CLOSES = 20;
 /**
- * Every phone we can ring today belongs to someone who plays the desk (see mayRing), so calls go out at any hour.
- * Set this to false before a real desk is ever phoned. The hours then hold for every repeat call.
+ * False: every repeat call keeps to the hours above, demo phones included.
+ * True lets repeat calls go out at any hour, for recording a demo. Never set it once a real desk can be phoned.
  */
-export const DEMO_PHONES: boolean = true;
+export const DEMO_PHONES: boolean = false;
 /** The same hours in words. Every screen and message uses these. */
 export const HOURS = { from: "8 am", to: "8 pm", hi: "सुबह 8 से रात 8" } as const;
 const hourIn = (local: Date) => local.getUTCHours() + local.getUTCMinutes() / 60;

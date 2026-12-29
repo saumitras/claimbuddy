@@ -41,9 +41,15 @@ export type Attempt = z.infer<typeof Attempt>;
 
 export async function listAttempts(since: Date): Promise<Attempt[]> {
   const iso = (d: Date) => d.toISOString().replace(/\.\d+Z$/, "Z");
-  const q = new URLSearchParams({ start_datetime: iso(since), end_datetime: iso(new Date(Date.now() + 3_600_000)), limit: "100" });
   const base = `${APPS}/analytics/v1/${env("SARVAM_ORG_ID")}/${env("SARVAM_WORKSPACE_ID")}/${env("SARVAM_DESK_APP_ID")}`;
-  return z.object({ items: z.array(Attempt) }).parse(await voice("GET", `${base}/attempts?${q}`)).items;
+  const range = { start_datetime: iso(since), end_datetime: iso(new Date(Date.now() + 3_600_000)) }, all: Attempt[] = [];
+  // Newest first, 100 at a time. With many people on calls, one page is not enough.
+  for (let offset = 0; offset < 3_000; offset += 100) {
+    const { items } = z.object({ items: z.array(Attempt) }).parse(await voice("GET", `${base}/attempts?${new URLSearchParams({ ...range, limit: "100", offset: String(offset) })}`));
+    all.push(...items);
+    if (items.length < 100) break;
+  }
+  return all;
 }
 
 const analytics = () => `${APPS}/analytics/v1/${env("SARVAM_ORG_ID")}/${env("SARVAM_WORKSPACE_ID")}/${env("SARVAM_DESK_APP_ID")}`;

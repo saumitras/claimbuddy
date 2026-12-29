@@ -8,7 +8,7 @@ One new claim, one call. You play the insurer on your own phone. About 2 minutes
 
 ## Before you record
 
-- You can record at any hour.
+- Record between 8 am and 8 pm. You can press "Call the insurer" at any hour, but Hound mode calls again only in those hours.
 - Sign in at https://claimbuddy.online. Phone on loud, silent mode off.
 
 ## On the screen
