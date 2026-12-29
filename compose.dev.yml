@@ -1,0 +1,9 @@
+# Local database only. The app itself runs with `pnpm dev`.
+name: claimbuddy-dev
+services:
+  db:
+    image: postgres:18-alpine
+    environment: { POSTGRES_USER: claimbuddy, POSTGRES_PASSWORD: claimbuddy, POSTGRES_DB: claimbuddy }
+    ports: ["127.0.0.1:55440:5432"]
+    volumes: ["db:/var/lib/postgresql"]
+volumes: { db: {} }

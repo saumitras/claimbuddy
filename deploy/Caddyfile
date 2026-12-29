@@ -1,0 +1,17 @@
+claimbuddy.online {
+	# The live feed must not be held back by compression.
+	@pages not path /api/cases/*/live
+	encode @pages gzip
+	header {
+		X-Robots-Tag "noindex"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "same-origin"
+		X-Frame-Options "DENY"
+		Strict-Transport-Security "max-age=31536000"
+	}
+	reverse_proxy app:3000
+}
+
+www.claimbuddy.online {
+	redir https://claimbuddy.online{uri}
+}

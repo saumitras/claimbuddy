@@ -1,0 +1,302 @@
+{
+ "papers": {
+  "health-card.jpg": {
+   "kind": "health_card",
+   "fields": {
+    "patient_name": "RAMESH KUMAR",
+    "insurer_name": "Bharat Health Insurance",
+    "tpa_name": "Sahayak TPA Services",
+    "policy_number": "BH/FAM/2021/0098341",
+    "member_id": "BHI-7730-4521-01",
+    "valid_from": "01-04-2026",
+    "valid_to": "31-03-2027"
+   },
+   "unsure": [],
+   "reasons": []
+  },
+  "final-bill.jpg": {
+   "kind": "final_bill",
+   "fields": {
+    "patient_name": "Mr Ramesh Kumar",
+    "insurer_name": "Bharat Health Insurance",
+    "claim_number": "BHI/CL/26/558120",
+    "hospital_name": "City Care Hospital, Pune",
+    "admitted_on": "25-12-2026",
+    "bill_date": "28-12-2026",
+    "diagnosis": "Acute appendicitis",
+    "amount_total": "1,04,130.00",
+    "amount_claimed": "1,02,000.00",
+    "room_rent": "6,000"
+   },
+   "unsure": [],
+   "reasons": []
+  },
+  "rejection-letter.jpg": {
+   "kind": "rejection_letter",
+   "fields": {
+    "patient_name": "Mrs Sunita Kumar",
+    "insurer_name": "Bharat Health Insurance",
+    "policy_number": "BH/FAM/2021/0098341",
+    "claim_number": "BHI/CL/26/541907",
+    "hospital_name": "City Care Hospital",
+    "admitted_on": "18 November 2026",
+    "discharged_on": "22 November 2026",
+    "letter_date": "11 December 2026",
+    "diagnosis": "gall bladder stones",
+    "amount_total": "1,86,400",
+    "amount_claimed": "Rs 1,86,400"
+   },
+   "unsure": [
+    "patient_name",
+    "amount_claimed"
+   ],
+   "reasons": [
+    {
+     "words": "The illness was present before the policy began and was not declared.",
+     "clause": "4.1"
+    },
+    {
+     "words": "The operation theatre notes were not submitted.",
+     "clause": "7.3"
+    }
+   ]
+  },
+  "discharge-summary.pdf": {
+   "kind": "discharge_summary",
+   "fields": {
+    "patient_name": "Mrs Sunita Kumar",
+    "hospital_name": "City Care Hospital, Pune",
+    "admitted_on": "18-11-2026",
+    "discharged_on": "22-11-2026",
+    "diagnosis": "Gall bladder stones with acute cholecystitis"
+   },
+   "unsure": [],
+   "reasons": []
+  },
+  "policy-bharat.pdf": {
+   "kind": "policy",
+   "fields": {
+    "patient_name": "Mrs Sunita Kumar",
+    "insurer_name": "Bharat Health Insurance",
+    "tpa_name": "Sahayak TPA Services",
+    "policy_number": "BH/FAM/2021/0098341",
+    "valid_from": "01-04-2026",
+    "valid_to": "31-03-2027",
+    "covered_since": "01-04-2021",
+    "sum_insured": "Rs 10,00,000 (family floater)",
+    "room_rent": "up to 1% of the sum insured per day"
+   },
+   "unsure": [],
+   "reasons": []
+  },
+  "rejection-letter-imran.jpg": {
+   "kind": "rejection_letter",
+   "fields": {
+    "patient_name": "Mr Imran Sheikh",
+    "insurer_name": "Sahyadri General Insurance",
+    "policy_number": "SGI-AP-5520917",
+    "claim_number": "SGI/26/20817",
+    "hospital_name": "Lakeside Hospital, Nagpur",
+    "admitted_on": "14 January 2026",
+    "discharged_on": "15 January 2026",
+    "letter_date": "22 January 2026",
+    "diagnosis": "piles surgery",
+    "amount_total": "74,500",
+    "amount_claimed": "Rs 74,500"
+   },
+   "unsure": [
+    "patient_name",
+    "hospital_name"
+   ],
+   "reasons": [
+    {
+     "words": "Surgery for piles is not covered until two years of continuous cover are complete.",
+     "clause": "3.2"
+    }
+   ]
+  },
+  "policy-sahyadri.pdf": {
+   "kind": "policy",
+   "fields": {
+    "patient_name": "Mr Imran Sheikh",
+    "insurer_name": "Sahyadri General Insurance",
+    "policy_number": "SGI-AP-5520917",
+    "valid_from": "10 June 2026",
+    "valid_to": "9 June 2027",
+    "covered_since": "10 June 2024",
+    "sum_insured": "Rs 5,00,000",
+    "declared_illness": "Type 2 diabetes",
+    "room_rent": "Rs 4,000"
+   },
+   "unsure": [],
+   "reasons": []
+  }
+ },
+ "policies": {
+  "policy-bharat.pdf": {
+   "pages": [
+    {
+     "page": 1,
+     "text": "Bharat Health Insurance\nSAMPLE POLICY, invented for ClaimBuddy tests. Not a real product.\nFamily Suraksha Gold: Policy schedule\n<table><tr><td>Policy number</td><td>BH/FAM/2021/0098341</td></tr><tr><td>Current policy period</td><td>01-04-2026 to 31-03-2027</td></tr><tr><td>First inception date of cover</td><td>01-04-2021</td></tr><tr><td>Renewals</td><td>2022, 2023, 2024, 2025, 2026, without a break</td></tr><tr><td>Sum insured</td><td>Rs 10,00,000 (family floater)</td></tr><tr><td colspan=\"2\">Claims handled by Sahayak TPA Services</td></tr></table>\n<table><tr><td>Insured member</td><td>Relation</td><td>Date of birth</td><td>Covered since</td><td>Illnesses declared</td></tr><tr><td>Mrs Sunita Kumar</td><td>Self</td><td>02-08-1966</td><td>01-04-2021</td><td>None</td></tr><tr><td>Mr Ramesh Kumar</td><td>Husband</td><td>14-03-1961</td><td>01-04-2021</td><td>None</td></tr></table>"
+    },
+    {
+     "page": 2,
+     "text": "Terms and conditions\n1. Definitions\n1.1 Hospital: a registered place for in-patient care with qualified nursing staff on duty at all hours.\n1.2 Pre-existing disease: a condition, ailment or injury that a doctor diagnosed, or for which a doctor advised or gave treatment, within 36 months before the first policy began.\n1.3 Third party administrator: a company licensed to process claims for us.\n2. What we cover\n2.1 In-patient care: medical expenses for a stay of at least 24 hours, up to the sum insured.\n2.2 Day care: listed procedures that no longer need 24 hours in hospital.\n3. Limits\n3.1 Ambulance: up to Rs 3,000 for each stay.\n3.2 Room rent: we pay room rent up to 1% of the sum insured per day, and intensive care charges up to 2% of the sum insured per day. If a costlier room is chosen, the charges that depend on the room type are reduced in the same proportion. Medicines, implants and tests are not reduced.\n4. What we do not cover, and waiting periods\n4.1 Pre-existing diseases: expenses for a pre-existing disease and its direct complications are excluded until 36 months of continuous cover have passed from the start of the first policy. This applies to diseases declared at the time of application and accepted by us.\n4.2 Listed illnesses: expenses for the illnesses and operations listed below are excluded until 24 months of continuous cover have passed from the start of the first policy. This does not apply to a claim that arises from an accident.\n(a) Cataract and other age related eye conditions\n(b) Stones of the gall bladder, bile duct or urinary system\n(c) Hernia of any kind, hydrocele and fissures\n(d) Joint replacement, unless caused by an accident\n(e) Benign enlargement of the prostate\n4.3 First thirty days: expenses for any illness that begins in the first 30 days of the first policy are excluded, except after an accident.\n4.4 Cosmetic treatment: treatment to change appearance is excluded unless it is needed after an accident, burn or cancer.\n5. Renewal\n5.1 Grace period: a policy can be renewed within thirty days of its end date without losing the benefits already earned.\n5.2 Moratorium: once sixty continuous months of cover are complete, no claim can be contested by us for something that was not declared or was wrongly stated, except where fraud is proved. The policy"
+    },
+    {
+     "page": 3,
+     "text": "stays subject to its limits, co-payments and exclusions.\n6. Cancellation\n6.1 You may cancel at any time by writing to us. We refund the premium for the unused days.\n7. Claims\n7.1 Cashless claims: show the health card at the hospital's insurance desk.\n7.2 Telling us: tell us within 24 hours of an emergency stay.\n7.3 Claim documents: the claim file must hold the claim form, final bill, discharge summary, investigation reports and, for an operation, the operation theatre notes.\n7.4 Disagreements: write to our Grievance Officer at grievance@example.invalid. If you are not satisfied, you may go to the Insurance Ombudsman."
+    }
+   ],
+   "clauses": 16,
+   "rules": [
+    {
+     "rule": "room_rent",
+     "clause": {
+      "number": "3.2",
+      "title": "Room rent",
+      "text": "we pay room rent up to 1% of the sum insured per day, and intensive care charges up to 2% of the sum insured per day. If a costlier room is chosen, the charges that depend on the room type are reduced in the same proportion. Medicines, implants and tests are not reduced.",
+      "page": 2
+     }
+    },
+    {
+     "rule": "ped_waiting",
+     "clause": {
+      "number": "4.1",
+      "title": "Pre-existing diseases",
+      "text": "expenses for a pre-existing disease and its direct complications are excluded until 36 months of continuous cover have passed from the start of the first policy. This applies to diseases declared at the time of application and accepted by us.",
+      "page": 2
+     }
+    },
+    {
+     "rule": "specific_waiting",
+     "clause": {
+      "number": "4.2",
+      "title": "Listed illnesses",
+      "text": "expenses for the illnesses and operations listed below are excluded until 24 months of continuous cover have passed from the start of the first policy. This does not apply to a claim that arises from an accident.\n(a) Cataract and other age related eye conditions\n(b) Stones of the gall bladder, bile duct or urinary system\n(c) Hernia of any kind, hydrocele and fissures\n(d) Joint replacement, unless caused by an accident\n(e) Benign enlargement of the prostate",
+      "page": 2
+     }
+    },
+    {
+     "rule": "moratorium",
+     "clause": {
+      "number": "5.2",
+      "title": "Moratorium",
+      "text": "once sixty continuous months of cover are complete, no claim can be contested by us for something that was not declared or was wrongly stated, except where fraud is proved. The policy\nstays subject to its limits, co-payments and exclusions.",
+      "page": 2
+     }
+    },
+    {
+     "rule": "claim_papers",
+     "clause": {
+      "number": "7.3",
+      "title": "Claim documents",
+      "text": "the claim file must hold the claim form, final bill, discharge summary, investigation reports and, for an operation, the operation theatre notes.",
+      "page": 3
+     }
+    }
+   ]
+  },
+  "policy-sahyadri.pdf": {
+   "pages": [
+    {
+     "page": 1,
+     "text": "Sahyadri General Insurance\nSAMPLE POLICY, invented for ClaimBuddy tests. Not a real product.\nArogya Plus certificate of insurance\n<table><tr><td>Certificate no.</td><td>SGI-AP-5520917</td></tr><tr><td>Name of insured</td><td>Mr Imran Sheikh</td></tr><tr><td>Member since</td><td>10 June 2024</td></tr><tr><td>Period of insurance</td><td>10 June 2026 to 9 June 2027</td></tr><tr><td>Sum Insured</td><td>Rs 5,00,000</td></tr><tr><td>Pre-existing conditions disclosed</td><td>Type 2 diabetes</td></tr></table>"
+    },
+    {
+     "page": 2,
+     "text": "Policy wording\nSection 1 General\n1.1 This wording must be read together with the certificate.\n2.1 Benefits. We will pay reasonable and customary hospital expenses.\n2.4 Accommodation charges. Room charges are payable up to Rs 4,000 for each day. Charges for a higher category of room will be borne by the insured.\n3.1 Waiting for conditions you had before. We will not pay for any Pre-Existing Disease until you have completed three years of continuous cover with us, counted from the date you first joined.\n3.2 Two year wait. For the following procedures we will not pay until you have completed 2 (two) years of continuous cover: surgery for piles and fistula, tonsil removal, hysterectomy, sinus surgery, and varicose veins. Injuries caused by an accident are not affected by this waiting period.\n3.3 War and nuclear risks are not covered.\n5.6 When we can question your answers. After you have been covered for 5 years without a break we will not reject a claim because an answer in your proposal was incomplete or incorrect, unless we establish that there was fraud.\n6.2 Documents required. Please send the claim form, original bills, discharge card, prescriptions, laboratory reports and identity proof within fifteen days of discharge."
+    }
+   ],
+   "clauses": 6,
+   "rules": [
+    {
+     "rule": "room_rent",
+     "clause": {
+      "number": "2.4",
+      "title": "Accommodation charges",
+      "text": "Room charges are payable up to Rs 4,000 for each day. Charges for a higher category of room will be borne by the insured.",
+      "page": 2
+     }
+    },
+    {
+     "rule": "ped_waiting",
+     "clause": {
+      "number": "3.1",
+      "title": "Waiting for conditions you had before",
+      "text": "We will not pay for any Pre-Existing Disease until you have completed three years of continuous cover with us, counted from the date you first joined.",
+      "page": 2
+     }
+    },
+    {
+     "rule": "specific_waiting",
+     "clause": {
+      "number": "3.2",
+      "title": "Two year wait",
+      "text": "For the following procedures we will not pay until you have completed 2 (two) years of continuous cover: surgery for piles and fistula, tonsil removal, hysterectomy, sinus surgery, and varicose veins. Injuries caused by an accident are not affected by this waiting period.",
+      "page": 2
+     }
+    },
+    {
+     "rule": "moratorium",
+     "clause": {
+      "number": "5.6",
+      "title": "When we can question your answers",
+      "text": "After you have been covered for 5 years without a break we will not reject a claim because an answer in your proposal was incomplete or incorrect, unless we establish that there was fraud.",
+      "page": 2
+     }
+    },
+    {
+     "rule": "claim_papers",
+     "clause": {
+      "number": "6.2",
+      "title": "Documents required",
+      "text": "Please send the claim form, original bills, discharge card, prescriptions, laboratory reports and identity proof within fifteen days of discharge.",
+      "page": 2
+     }
+    }
+   ]
+  }
+ },
+ "reasons": {
+  "rejection-letter.jpg": [
+   {
+    "kind": "not_declared",
+    "papers": [],
+    "clause": {
+     "number": "4.1",
+     "title": "Pre-existing diseases",
+     "text": "expenses for a pre-existing disease and its direct complications are excluded until 36 months of continuous cover have passed from the start of the first policy. This applies to diseases declared at the time of application and accepted by us.",
+     "page": 2
+    },
+    "listed": null
+   },
+   {
+    "kind": "papers_missing",
+    "papers": [
+     "operation theatre notes"
+    ],
+    "clause": {
+     "number": "7.3",
+     "title": "Claim documents",
+     "text": "the claim file must hold the claim form, final bill, discharge summary, investigation reports and, for an operation, the operation theatre notes.",
+     "page": 3
+    },
+    "listed": null
+   }
+  ],
+  "rejection-letter-imran.jpg": [
+   {
+    "kind": "specific_waiting",
+    "papers": [],
+    "clause": {
+     "number": "3.2",
+     "title": "Two year wait",
+     "text": "For the following procedures we will not pay until you have completed 2 (two) years of continuous cover: surgery for piles and fistula, tonsil removal, hysterectomy, sinus surgery, and varicose veins. Injuries caused by an accident are not affected by this waiting period.",
+     "page": 2
+    },
+    "listed": "yes"
+   }
+  ]
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "health-card-tpa.jpg": {
+  "kind": "health_card",
+  "fields": {
+   "title": "HEALTH INSURANCE CARD",
+   "patient_name": "Meena Suresh Joshi",
+   "insurer_name": "Bharat Health Insurance Company Limited",
+   "tpa_name": "Sahayak Health Insurance TPA Private Limited",
+   "member_id": "SHK5-0099120446",
+   "valid_from": "22/08/2018"
+  },
+  "unsure": [],
+  "reasons": []
+ },
+ "prescription-meena.jpg": {
+  "kind": "prescription",
+  "fields": {
+   "title": "Advice for admission",
+   "patient_name": "Meena Suresh Joshi",
+   "hospital_name": "City Care Hospital",
+   "admitted_on": "27/12/2026",
+   "report_date": "14/12/2026",
+   "letter_date": "14/12/2026",
+   "diagnosis": "Osteoarthritis, right knee, grade 4"
+  },
+  "unsure": [],
+  "reasons": []
+ },
+ "xray-report-meena.jpg": {
+  "kind": "test_report",
+  "fields": {
+   "title": "X-RAY REPORT, RIGHT KNEE",
+   "patient_name": "Mrs Meena Suresh Joshi",
+   "hospital_name": "Clearview Diagnostics, Pune",
+   "report_date": "16-12-2026",
+   "diagnosis": "Severe osteoarthritis of the right knee, Kellgren-Lawrence grade 4."
+  },
+  "unsure": [],
+  "reasons": []
+ },
+ "receipt-meena.jpg": {
+  "kind": "receipt",
+  "fields": {
+   "title": "PHARMACY BILL",
+   "patient_name": "Meena S. Joshi",
+   "bill_date": "27-12-2026",
+   "report_date": "27-12-2026",
+   "amount_total": "5,840.00"
+  },
+  "unsure": [],
+  "reasons": []
+ },
+ "approval-letter-meena.jpg": {
+  "kind": "approval_letter",
+  "fields": {
+   "title": "CASHLESS AUTHORISATION LETTER",
+   "patient_name": "Meena Suresh Joshi",
+   "insurer_name": "Bharat Health Insurance Company Limited",
+   "tpa_name": "Sahayak Health Insurance TPA Private Limited",
+   "member_id": "SHK5-0099120446",
+   "claim_number": "SHK/CL/26/70418",
+   "hospital_name": "City Care Hospital, Pune",
+   "admitted_on": "27 December 2026",
+   "letter_date": "26 December 2026",
+   "diagnosis": "Total knee replacement, right",
+   "amount_claimed": "Rs 2,85,000",
+   "amount_approved": "Rs 2,10,000"
+  },
+  "unsure": [],
+  "reasons": []
+ }
+}

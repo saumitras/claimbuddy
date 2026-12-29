@@ -1,0 +1,16 @@
+{
+  "model": "bulbul:v4-flash",
+  "speakers": {
+    "hi-IN": "shubh_enhi_ads",
+    "en-IN": "shubh_enhi_ads",
+    "bn-IN": "arnab_bn_conversation",
+    "ta-IN": "arun_ta_customer",
+    "te-IN": "srinath_te_customer",
+    "kn-IN": "darshan_kn_customer",
+    "ml-IN": "sreejith_ml_customer",
+    "mr-IN": "nilesh_mr_conversation",
+    "gu-IN": "bhavik_gu_conversation",
+    "pa-IN": "anand_pa_customer",
+    "od-IN": "ashis_or_customer"
+  }
+}
