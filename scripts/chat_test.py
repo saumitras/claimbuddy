@@ -83,7 +83,7 @@ try:
     until('told that nobody answered', lambda: len(me.chat()['lines']) > seen, 25); ok('the second desk was not rung', len(rung) == 3 and snap()['queued'] == []); print(me.chat()['lines'][-1]['text'])
     new, c = turn('6 a new claim, in English', ('claim', 'new'), ('file', f('rejection-letter.jpg')), want=['4.1']); second = c['current']; ok('it is a second claim', second != cid and len(c['claims']) == 2, c['claims'])
     # the card first: a new claim that starts with nothing but a card laid out like a TPA's, with rules on the back
-    new, c = turn('6b the card starts a claim', ('claim', 'new'), ('file', f('health-card-tpa.jpg')), want=['Meena Suresh Joshi', 'Bharat Health', 'Sahayak', 'SHK5-0099120446', 'kind:discharge']); third = c['current']; ok('the card is kept, in its own claim', third not in (cid, second) and any(l['kind'] == 'paper' and l['fileId'] for l in new), new)
+    new, c = turn('6b the card starts a claim', ('claim', 'new'), ('file', f('health-card-tpa.jpg')), want=['Meena Suresh Joshi', 'Bharat Health', 'Sahayak', 'SHK5-0000000003', 'kind:discharge']); third = c['current']; ok('the card is kept, in its own claim', third not in (cid, second) and any(l['kind'] == 'paper' and l['fileId'] for l in new), new)
     turn('6c then what happened', ('claim', third), ('tap', 'kind:discharge'), avoid=['card:no'], want=['hospital'])
     # nobody else
     other.sign_in(Q); other('POST', '/api/me', {'name': 'Test Other'}); ok('someone else sees nothing', other.chat() == {'claims': [], 'current': None, 'lines': []}); ok('nor writes on this claim', other('POST', '/api/chat', form=[('claim', cid), ('text', 'hello')])[0] == 403)

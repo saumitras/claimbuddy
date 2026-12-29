@@ -42,7 +42,7 @@ def person(phone, name): w = Who(); ok(f'{name} signs in', w.sign_in(phone) and 
 def stuck(me):
     """Card, papers over the days, then the discharge gets stuck."""
     cid = turn(me, 'A1 going to hospital', ('claim', 'new'), ('tap', 'kind:stay'), want=['within 24 hours', 'card:no'])
-    turn(me, 'A2 card and prescription', ('claim', cid), ('file', f('health-card-tpa.jpg')), ('file', f('prescription-meena.jpg')), want=['SHK5-0099120446', 'Advice for admission', '2 of the 7', 'policy'], avoid=['call:both'])
+    turn(me, 'A2 card and prescription', ('claim', cid), ('file', f('health-card-tpa.jpg')), ('file', f('prescription-meena.jpg')), want=['SHK5-0000000003', 'Advice for admission', '2 of the 7', 'policy'], avoid=['call:both'])
     turn(me, 'A3 X-ray and chemist', ('claim', cid), ('file', f('xray-report-meena.jpg')), ('file', f('receipt-meena.jpg')), want=['X-ray report', '5,840', '4 of the 7'])
     ok('a lab or a chemist is not the hospital', case(cid, 'hospital_name') == '', case(cid, 'hospital_name'))
     turn(me, 'A4 approval letter', ('claim', cid), ('file', f('approval-letter-meena.jpg')), want=['2,10,000'], avoid=['rejected', 'call:both']); ok('now the hospital is known', 'City Care' in case(cid, 'hospital_name')); ok('still a stay', case(cid, 'kind') == 'stay')
